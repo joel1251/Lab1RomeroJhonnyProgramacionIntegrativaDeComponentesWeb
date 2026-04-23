@@ -1,0 +1,50 @@
+class MiCard extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+
+    }
+    connectedCallback() {
+        const src = this.getAttribute("src") || "";
+        const titulo = this.getAttribute("titulo") || "";
+        const descripcion = this.getAttribute("descripcion") || "";
+
+        this.shadowRoot.innerHTML = `
+         <style> 
+            .card{
+                background-color: var(--color-surface);
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: var(--shadow-card);
+                transition: all 0.3s ease; 
+                cursor: pointer;
+            }
+
+            .card:hover{
+                transform: translateY(-8px) scale(1);
+                box-shadow: var(--shadow-card-hover);
+            }
+            
+            .card img{
+
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                display: block;
+                }
+            .card div{
+                 padding: 15px;
+            }
+         
+         </style>
+            <div class="card">
+                <img src="${src}">
+                <div>
+                <h3>${titulo}</h3>
+                <p>${descripcion}</p>
+                </div>
+            </div>
+         `;
+    }
+}
+customElements.define("mi-card", MiCard);

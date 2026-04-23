@@ -1,0 +1,37 @@
+ :root {
+    --color-bg: #f7f7f9;
+    --color-surface: #ffffff;
+    --color-surface-soft: #fafafa;
+    --color-text: #111111;
+    --color-text-soft: #333333;
+    --color-muted: #444444;
+    --color-border: #e8e8e8;
+    --color-border-soft: #e6e6e6;
+    --color-dark: #000000;
+    --color-light: #ffffff;
+    --color-button-soft: #f2f2f2;
+    --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --shadow-card: 0 5px 15px rgba(0, 0, 0, 0.15);
+    --shadow-card-hover: 0 12px 25px rgba(0, 0, 0, 0.25);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+}
+
+#app {
+    flex: 1;
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 10px 0 20px;
+}
